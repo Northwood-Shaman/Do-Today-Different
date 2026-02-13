@@ -101,7 +101,8 @@ export default function ShopPage() {
       >
         <HoverCard className="rounded-3xl">
           <div className="flex flex-col gap-8 rounded-3xl border border-slate-300/15 bg-slate-950/90 p-6 sm:p-8 lg:flex-row">
-            <div className="flex flex-1 flex-col items-center justify-center gap-4 lg:flex-row">
+           <div className="flex flex-1 flex-row items-center justify-center gap-4 lg:flex-row">
+
               <div className="relative h-64 w-40 overflow-hidden rounded-2xl border border-slate-300/25 bg-slate-900/80">
                 {/* front cover */}
                 <Image

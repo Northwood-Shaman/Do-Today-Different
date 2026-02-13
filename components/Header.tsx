@@ -1,4 +1,3 @@
-// src/components/Header.tsx
 "use client";
 
 import Link from "next/link";
@@ -41,13 +40,10 @@ export default function Header() {
         scrolled ? "backdrop-blur-xl bg-black/40" : "bg-transparent"
       }`}
     >
-      <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3 md:py-4">
-        {/* Name pill */}
-        
-
-        {/* Desktop nav */}
-        <nav className="hidden md:flex items-center justify-center">
-          <div className="flex items-center gap-2 rounded-full border border-white/10 bg-slate-950/80 px-4 py-1 shadow-lg shadow-black/40">
+      <div className="relative mx-auto max-w-5xl px-4 py-3 md:py-4">
+        {/* ───────── Desktop nav (TRULY CENTERED) ───────── */}
+        <nav className="pointer-events-none absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 md:block">
+          <div className="pointer-events-auto flex items-center gap-2 rounded-full border border-white/10 bg-slate-950/80 px-4 py-1 shadow-lg shadow-black/40">
             {navLinks.map((link) => {
               const active = pathname === link.href;
               return (
@@ -70,22 +66,20 @@ export default function Header() {
           </div>
         </nav>
 
-        {/* Mobile hamburger */}
-        <button
-          type="button"
-          className="inline-flex items-center justify-center rounded-full border border-white/10 bg-slate-950/80 p-2 text-slate-100 shadow-lg shadow-black/40 md:hidden"
-          onClick={() => setOpen((o) => !o)}
-          aria-label="Toggle navigation"
-        >
-          {open ? (
-            <X className="h-4 w-4" />
-          ) : (
-            <Menu className="h-4 w-4" />
-          )}
-        </button>
+        {/* ───────── Mobile hamburger (RIGHT) ───────── */}
+        <div className="flex justify-end md:hidden">
+          <button
+            type="button"
+            className="inline-flex items-center justify-center rounded-full border border-white/10 bg-slate-950/80 p-2 text-slate-100 shadow-lg shadow-black/40"
+            onClick={() => setOpen((o) => !o)}
+            aria-label="Toggle navigation"
+          >
+            {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+          </button>
+        </div>
       </div>
 
-      {/* Mobile menu panel */}
+      {/* ───────── Mobile menu panel ───────── */}
       <AnimatePresence>
         {open && (
           <motion.nav

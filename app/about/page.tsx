@@ -137,8 +137,7 @@ export default function AboutPage() {
             </h1>
             <p className="text-sm leading-relaxed text-slate-200 sm:text-[15px]">
               I’m Devon, a 24-year-old content creator and self-transformation
-              coach. I’ve run the YouTube channel Northwood Shaman for close to
-              seven years. I initially spoke about psychedelics, eastern
+              coach. I’ve had a YouTube channel for close to seven years now. I initially spoke about psychedelics, eastern
               spirituality and mysticism, psychology, and philosophy. This was
               all catalyzed by having my first psychedelic experience at sixteen
               years old. But a little over a year ago, I had another awakening.

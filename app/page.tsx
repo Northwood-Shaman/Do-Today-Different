@@ -1,48 +1,35 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import Header from "@/components/Header";
 import { Container } from "../components/Container";
 import { motion, Variants } from "framer-motion";
+import { Youtube, Instagram, Music2 } from "lucide-react";
 
-// Optional: if you end up needing it later
-const letters = "Different".split("");
-
-// Framer Motion v11+: `ease` must be an Easing (array or function), not a string
+// Framer Motion easing
 const EASE_OUT: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 24 },
+  hidden: { opacity: 0, y: 28 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.6, ease: EASE_OUT },
+    transition: {
+      duration: 0.95,     // slower
+      ease: EASE_OUT,
+    },
   },
 };
 
+
+// Hero title fades in smoothly (no typing)
 const heroTitleVariants: Variants = {
-  hidden: { opacity: 0, y: 24 },
+  hidden: { opacity: 0, y: 20, filter: "blur(8px)" as any },
   visible: {
     opacity: 1,
     y: 0,
-    transition: {
-      duration: 0.7,
-      ease: EASE_OUT,
-    },
-  },
-};
-
-const heroWordDifferentVariants: Variants = {
-  hidden: { opacity: 0, y: 18 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.6,
-      ease: EASE_OUT,
-      delay: 0.1,
-    },
+    filter: "blur(0px)" as any,
+    transition: { duration: 1.1, ease: EASE_OUT },
   },
 };
 
@@ -54,7 +41,7 @@ const heroSubtitleVariants: Variants = {
     transition: {
       duration: 0.55,
       ease: EASE_OUT,
-      delay: 0.2,
+      delay: 0.25,
     },
   },
 };
@@ -62,63 +49,70 @@ const heroSubtitleVariants: Variants = {
 export default function HomePage() {
   return (
     <Container className="space-y-12 pb-20">
-      {/* ───────────────────────── Navbar ───────────────────────── */}
-      {/* Add Header here if you want it visible:
-      <Header />
-      */}
-
       {/* ───────────────────────── Hero ───────────────────────── */}
       <div className="relative mx-auto max-w-5xl overflow-hidden rounded-[32px] border border-slate-300/15">
         <div
           className="
-            relative h-[90vh] min-h-[560px] w-full
-            md:h-[72vh] md:min-h-[520px]
+            relative h-[62vh] min-h-[420px] w-full
+            md:h-[58vh] md:min-h-[420px]
             bg-cover
           "
           style={{
             backgroundImage: "url('/homepage-hero1.jpg')",
-            // tweak this second % to nudge the image up/down on desktop
-            backgroundPosition: "center 5%",
+            // Crops slightly lower (below shoulders) while keeping text/CTA visible sooner
+            backgroundPosition: "center 15%",
           }}
         >
-          {/* Soft fade into page background */}
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-slate-950/5 via-slate-950/35 to-slate-950/92" />
 
-          {/* Hero title only (above head) */}
           <div className="relative z-10 flex h-full flex-col items-center justify-start">
             <motion.h1
               variants={heroTitleVariants}
               initial="hidden"
               animate="visible"
               className="
-                mt-10 sm:mt-12 md:mt-14
-                text-center text-3xl sm:text-4xl md:text-5xl
+                mt-8 sm:mt-10 md:mt-12
+                text-center
+                text-4xl sm:text-5xl md:text-6xl
                 font-semibold text-slate-50
-                drop-shadow-[0_10px_40px_rgba(15,23,42,0.9)]
+                drop-shadow-[0_12px_45px_rgba(15,23,42,0.95)]
               "
             >
-              <span className="inline-block mr-2">Do Today</span>
-              <motion.span
-                variants={heroWordDifferentVariants}
-                className="inline-block bg-gradient-to-r from-emerald-300 via-cyan-300 to-sky-300 bg-clip-text text-transparent"
+              <span className="mr-2">Do Today</span>
+              <span
+                className="
+                  bg-gradient-to-r from-emerald-300 via-cyan-300 to-sky-300
+                  bg-clip-text text-transparent
+                  drop-shadow-[0_14px_55px_rgba(34,211,238,0.22)]
+                "
               >
                 Different
-              </motion.span>
+              </span>
             </motion.h1>
           </div>
         </div>
       </div>
+{/* Subtitle */}
+<motion.p
+  variants={heroSubtitleVariants}
+  initial="hidden"
+  animate="visible"
+  className="
+    mt-5 mx-auto max-w-xl
+    text-center
+    text-base sm:text-lg
+    font-medium
+    text-slate-100
+    tracking-tight
+  "
+>
+  Welcome! I&apos;m{" "}
+  <span className="font-semibold text-slate-50">
+    Devon Gilliam
+  </span>
+  , a content creator and self-transformation coach.
+</motion.p>
 
-      {/* Hero subtitle below image */}
-      <motion.p
-        variants={heroSubtitleVariants}
-        initial="hidden"
-        animate="visible"
-        className="mt-4 max-w-xl mx-auto text-center text-sm sm:text-base text-slate-200"
-      >
-        Welcome! I&apos;m <span className="font-semibold">Devon Gilliam</span>,
-        a content creator and self-transformation coach.
-      </motion.p>
 
       {/* ───────────────────── Coaching section ───────────────────── */}
       <motion.section
@@ -165,26 +159,38 @@ export default function HomePage() {
         </Link>
       </motion.section>
 
-      {/* ───────────────────── Newsletter section ───────────────────── */}
-      <motion.section
-        variants={fadeUp}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.3 }}
-        className="max-w-3xl mx-auto space-y-4 text-center flex flex-col items-center rounded-3xl border border-slate-300/15 bg-slate-950/85 p-6 sm:p-7"
-      >
-        <p className="text-sm text-slate-300 max-w-sm">
-          Join my newsletter for weekly inspiration and updates on upcoming
-          events.
-        </p>
-        <Link
-          href="https://northwoodshamannews.beehiiv.com/"
-          target="_blank"
-          className="inline-flex items-center rounded-full border border-slate-400/40 bg-slate-950/70 px-5 py-2.5 text-sm font-medium text-slate-100 transition hover:border-emerald-200 hover:text-emerald-100"
-        >
-          Join now
-        </Link>
-      </motion.section>
+     {/* ───────────────────── Newsletter section ───────────────────── */}
+<motion.section
+  variants={fadeUp}
+  initial="hidden"
+  whileInView="visible"
+  viewport={{ once: true, amount: 0.3 }}
+  className="max-w-3xl mx-auto space-y-4 text-center flex flex-col items-center rounded-3xl border border-slate-300/15 bg-slate-950/85 p-6 sm:p-7"
+>
+  <h2 className="text-lg font-semibold text-slate-50">
+    Join The Newsletter!
+  </h2>
+
+  <p className="text-sm text-slate-300 max-w-sm">
+    Join my newsletter for weekly inspiration and updates on upcoming events.
+  </p>
+
+  <Link
+    href="https://devongilliam.beehiiv.com/"
+    target="_blank"
+    className="
+      relative inline-flex items-center justify-center
+      rounded-full px-6 py-2.5 text-sm font-semibold text-slate-950
+      bg-gradient-to-r from-emerald-300 via-cyan-300 to-sky-300
+      shadow-lg shadow-cyan-400/25
+      transition hover:-translate-y-[1px]
+    "
+  >
+    <span className="absolute -inset-[2px] rounded-full bg-gradient-to-r from-emerald-300 via-cyan-300 to-sky-300 opacity-40 blur-lg" />
+    <span className="relative">Join now</span>
+  </Link>
+</motion.section>
+
 
       {/* ───────────────────── Socials section ───────────────────── */}
       <motion.section
@@ -199,28 +205,67 @@ export default function HomePage() {
           Connect with me across platforms for new videos, teachings, and
           behind-the-scenes reflections.
         </p>
+
         <div className="flex flex-wrap justify-center gap-3">
-          <Link
-            href="https://www.youtube.com/@northwoodshaman"
-            target="_blank"
-            className="rounded-full border border-slate-400/50 px-4 py-1.5 text-sm font-medium text-slate-100 transition hover:border-emerald-200 hover:text-emerald-100"
-          >
-            YouTube
-          </Link>
-          <Link
-            href="https://www.instagram.com/northwoodshaman/?hl=en"
-            target="_blank"
-            className="rounded-full border border-slate-400/50 px-4 py-1.5 text-sm font-medium text-slate-100 transition hover:border-emerald-200 hover:text-emerald-100"
-          >
-            Instagram
-          </Link>
-          <Link
-            href="https://www.tiktok.com/@northwoodshaman?lang=en"
-            target="_blank"
-            className="rounded-full border border-slate-400/50 px-4 py-1.5 text-sm font-medium text-slate-100 transition hover:border-emerald-200 hover:text-emerald-100"
-          >
-            TikTok
-          </Link>
+         <Link
+  href="https://youtube.com/@devongilliamyt?si=DTyfrdD6MnI9qX_l"
+  target="_blank"
+  className="
+    relative inline-flex items-center gap-2
+    rounded-full px-4 py-1.5 text-sm font-medium
+    text-slate-950
+    bg-gradient-to-r from-red-300 via-pink-300 to-rose-300
+    shadow-md shadow-rose-400/30
+    transition hover:-translate-y-[1px]
+  "
+>
+  <span className="absolute -inset-[2px] rounded-full bg-gradient-to-r from-red-300 via-pink-300 to-rose-300 opacity-40 blur-md" />
+  <span className="relative flex items-center gap-2">
+    <Youtube className="h-4 w-4" />
+    YouTube
+  </span>
+</Link>
+
+         <Link
+  href="https://www.instagram.com/devongilliam.yt?igsh=MWl6ZzVmcmV3bzkxbw%3D%3D&utm_source=qr"
+  target="_blank"
+  className="
+    relative inline-flex items-center gap-2
+    rounded-full px-4 py-1.5 text-sm font-medium
+    text-slate-950
+    bg-gradient-to-r from-purple-300 via-pink-300 to-orange-300
+    shadow-md shadow-pink-400/30
+    transition hover:-translate-y-[1px]
+  "
+>
+  <span className="absolute -inset-[2px] rounded-full bg-gradient-to-r from-purple-300 via-pink-300 to-orange-300 opacity-40 blur-md" />
+  <span className="relative flex items-center gap-2">
+    <Instagram className="h-4 w-4" />
+    Instagram
+  </span>
+</Link>
+
+
+          {/* Lucide doesn't have a TikTok glyph; Music2 is a clean stand-in */}
+         <Link
+  href="https://www.tiktok.com/@devongilliam?_r=1&_t=ZP-93mEK7pjCGd"
+  target="_blank"
+  className="
+    relative inline-flex items-center gap-2
+    rounded-full px-4 py-1.5 text-sm font-medium
+    text-slate-950
+    bg-gradient-to-r from-cyan-300 via-emerald-300 to-lime-300
+    shadow-md shadow-emerald-400/30
+    transition hover:-translate-y-[1px]
+  "
+>
+  <span className="absolute -inset-[2px] rounded-full bg-gradient-to-r from-cyan-300 via-emerald-300 to-lime-300 opacity-40 blur-md" />
+  <span className="relative flex items-center gap-2">
+    <Music2 className="h-4 w-4" />
+    TikTok
+  </span>
+</Link>
+
         </div>
       </motion.section>
     </Container>
