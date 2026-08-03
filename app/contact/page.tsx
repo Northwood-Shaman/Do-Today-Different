@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useEffect, useState, useRef } from "react";
+import React, { useRef } from "react";
 import Link from "next/link";
+import { Mail, Instagram } from "lucide-react";
 import {
   motion,
   useMotionValue,
@@ -62,66 +63,78 @@ function HoverCard({ className = "", children, ...rest }: HoverCardProps) {
 }
 
 export default function ContactPage() {
-  const [navScrolled, setNavScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setNavScrolled(window.scrollY > 20);
-    onScroll();
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   return (
-    <Container className="space-y-10 pb-20">
-    
+    <div className="min-h-screen bg-[#0f0e0c] text-stone-100 font-['DM_Sans',sans-serif]">
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap');
+        .font-display { font-family: 'DM Serif Display', serif; }
+        .btn-gold {
+          display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+          background: #c8b560; color: #0f0e0c; font-weight: 600;
+          font-size: 0.8125rem; letter-spacing: 0.04em;
+          padding: 0.65rem 1.6rem; border-radius: 2px;
+          transition: background 0.15s, transform 0.15s;
+        }
+        .btn-gold:hover { background: #d9c96e; transform: translateY(-1px); }
+        .card-dark { border: 1px solid #2a2824; background: #161410; border-radius: 4px; padding: 1.75rem; }
+        .label-tag { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: #c8b560; font-weight: 600; }
+      `}</style>
 
-      {/* Contact content */}
-      <motion.section
-        variants={fadeUp}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.4 }}
-        className="mt-8"
-      >
-        <HoverCard className="mx-auto max-w-3xl rounded-3xl">
-          <div className="space-y-6 rounded-3xl border border-slate-300/15 bg-slate-950/90 p-6 text-center sm:p-8">
-            <h1 className="text-2xl font-semibold text-slate-50 sm:text-3xl">
-              Contact
-            </h1>
-            <p className="text-sm text-slate-200 sm:text-[15px]">
-              If you have any questions, concerns, or business inquiries,
-              don&apos;t hesitate to reach out.
-            </p>
+      <Container className="pb-24 pt-8">
+        <motion.section
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.4 }}
+          className="mt-8"
+        >
+          <HoverCard className="mx-auto max-w-2xl">
+            <div className="card-dark space-y-7 text-center" style={{ padding: "2.5rem 2rem" }}>
+              <div className="space-y-3">
+                <p className="label-tag">Get In Touch</p>
+                <h1 className="font-display text-4xl text-stone-50 sm:text-5xl">
+                  Contact
+                </h1>
+                <p className="mx-auto max-w-md text-sm leading-relaxed text-stone-400">
+                  If you have any questions, concerns, or business inquiries,
+                  don&apos;t hesitate to reach out.
+                </p>
+              </div>
 
-            <div className="space-y-2 text-sm text-slate-200">
-              <p>You can send me an email at:</p>
-              <Link
-                href="mailto:northwoodshamancontact@gmail.com"
-                className="inline-flex items-center rounded-full border border-slate-400/50 bg-slate-900/90 px-4 py-2 text-sm font-medium text-emerald-100 hover:border-emerald-200 hover:text-emerald-200"
-              >
-                northwoodshamancontact@gmail.com
-              </Link>
+              <div className="space-y-3 text-sm text-stone-300">
+                <p>You can send me an email at:</p>
+                <Link
+                  href="mailto:devongilliamcontact@gmail.com"
+                  className="inline-flex items-center gap-2 rounded-sm border border-[#a8956a] px-4 py-2 text-sm font-medium transition-colors"
+                  style={{ color: "#c8b560" }}
+                >
+                  <Mail className="h-4 w-4" />
+                  devongilliamcontact@gmail.com
+                </Link>
+              </div>
+
+              <div className="mx-auto h-px w-16" style={{ background: "#2a2824" }} />
+
+              <div className="space-y-4 text-sm text-stone-300">
+                <p>
+                  You can also send me a DM on Instagram{" "}
+                  <span className="font-medium text-stone-100">
+                    @devongilliam.yt
+                  </span>
+                </p>
+                <Link
+                  href="https://www.instagram.com/devongilliam.yt/?hl=en"
+                  target="_blank"
+                  className="btn-gold"
+                >
+                  <Instagram className="h-4 w-4" />
+                  Send me a DM
+                </Link>
+              </div>
             </div>
-
-            <div className="space-y-3 text-sm text-slate-200">
-              <p>
-                You can also send me a DM on Instagram{" "}
-                <span className="font-medium text-emerald-100">
-                  @northwoodshaman
-                </span>
-                .
-              </p>
-              <Link
-                href="https://www.instagram.com/northwoodshaman/?hl=en"
-                target="_blank"
-                className="inline-flex items-center rounded-full bg-emerald-300 px-6 py-2.5 text-sm font-semibold text-slate-950 shadow-lg shadow-emerald-300/40 transition hover:-translate-y-[1px] hover:bg-emerald-200"
-              >
-                Send me a DM
-              </Link>
-            </div>
-          </div>
-        </HoverCard>
-      </motion.section>
-    </Container>
+          </HoverCard>
+        </motion.section>
+      </Container>
+    </div>
   );
 }

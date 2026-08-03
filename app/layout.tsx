@@ -18,6 +18,7 @@ export default function RootLayout({
     <html lang="en" className="bg-zinc-950">
       <body className="min-h-screen bg-gradient-to-b from-zinc-950 via-zinc-950 to-zinc-900 text-zinc-50 antialiased">
         <div className="flex min-h-screen flex-col">
+           
             <Header />
           <main className="flex-1 pb-16 pt-8">{children}</main>
           <Footer />
