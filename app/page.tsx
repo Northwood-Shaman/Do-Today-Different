@@ -283,7 +283,8 @@ export default function HomePage() {
               { label: "TikTok", href: "https://www.tiktok.com/@devongilliam", ext: true },
               { label: "Newsletter", href: "https://devongilliam.beehiiv.com/", ext: true },
               { label: "Upcoming Events", href: "/upcoming-events", ext: false },
-              { label: "Courses", href: "/courses/grounded-awakening", ext: false },
+              // Grounded Awakening temporarily offline (Aug 2026):
+              // { label: "Courses", href: "/courses/grounded-awakening", ext: false },
               { label: "Coaching", href: "/coaching", ext: false },
               { label: "Inner Shift Society", href: "https://innershiftsociety.carrd.co/", ext: true },
               { label: "Contact", href: "/contact", ext: false },

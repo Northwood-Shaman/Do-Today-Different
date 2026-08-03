@@ -15,13 +15,15 @@ type NavLink = {
 const navLinks: NavLink[] = [
   { href: "/", label: "Home" },
   { href: "/upcoming-events", label: "Upcoming Events" },
-  {
-    href: "/courses/grounded-awakening",
-    label: "Courses",
-    children: [
-      { href: "/courses/grounded-awakening", label: "Grounded Awakening" },
-    ],
-  },
+  // Grounded Awakening temporarily offline (Aug 2026). To restore: uncomment
+  // this entry and rename app/_courses back to app/courses.
+  // {
+  //   href: "/courses/grounded-awakening",
+  //   label: "Courses",
+  //   children: [
+  //     { href: "/courses/grounded-awakening", label: "Grounded Awakening" },
+  //   ],
+  // },
   { href: "/coaching", label: "Coaching / Services" },
   { href: "/shop", label: "Shop" },
   { href: "/contact", label: "Contact" },
